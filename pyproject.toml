@@ -1,0 +1,62 @@
+[build-system]
+requires = ["setuptools>=84", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fair-study-packager"
+version = "0.1.0"
+description = "Automated face and transcript PII de-identification and FAIR RO-Crate, Frictionless, and DataCite v4.5 packaging for empirical human-subjects studies"
+authors = [{ name = "Mark Colley" }]
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = ["numpy>=2.4"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
+    "Topic :: Scientific/Engineering",
+]
+keywords = ["fair-data", "ro-crate", "datacite", "frictionless", "anonymization", "de-identification", "hci", "open-science"]
+
+[project.urls]
+Homepage = "https://github.com/M-Colley/fair-study-packager"
+Repository = "https://github.com/M-Colley/fair-study-packager"
+Issues = "https://github.com/M-Colley/fair-study-packager/issues"
+
+[project.optional-dependencies]
+video = ["opencv-python-headless>=4.12", "deface>=1.5"]
+test = ["pytest>=9.2", "pytest-cov>=7.1", "build>=1.6"]
+lint = ["mypy>=2.4", "ruff>=0.17.7"]
+
+[project.scripts]
+fair-study-packager = "fair_study_packager.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+fair_study_packager = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+
+[tool.ruff]
+target-version = "py311"
+line-length = 88
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["fair_study_packager"]
